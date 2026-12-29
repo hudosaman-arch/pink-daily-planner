@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7e5ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pink Planner">
+<meta name="description" content="Pink Daily Planner — your soft pink offline checklist.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Pink Daily Planner</title>
+<style>
+:root{--bg:#fff7fa;--hero:#f3dce7;--ink:#75485f;--rose:#a65d7c;--muted:#b77f99;--line:#f1d9e3;--white:#fff;--card:#fff;--input:#fff7fa;--filter:#f0ecee;--soft:#f8eaf0;--shadow:transparent}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#211a20;--hero:#382633;--ink:#f1dce6;--rose:#f0a9c7;--muted:#c99aad;--line:#604153;--white:#30242d;--card:#30242d;--input:#251d24;--filter:#493342;--soft:#493342;--shadow:#0004}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#171317;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:calc(16px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));transition:background .2s,color .2s}
+:root[data-theme="dark"] body{color:var(--ink)}
+main{max-width:620px;margin:0 auto}
+.hero{background:var(--hero);border-radius:0 0 32px 32px;padding:22px 20px 20px;margin:-16px 0 26px}
+.brand{color:var(--rose);font-size:12px;font-weight:700;letter-spacing:1.6px;display:flex;justify-content:space-between;align-items:center}
+.brand-tools{display:flex;gap:8px;letter-spacing:0}
+.tool{border:1px solid color-mix(in srgb,var(--rose),transparent 65%);background:color-mix(in srgb,var(--white),transparent 30%);color:var(--rose);border-radius:50px;padding:7px 10px;font-size:12px;font-weight:650}
+h1{font-size:30px;line-height:1.15;color:#9d5c79;margin:23px 0 5px;font-weight:650}
+:root[data-theme="dark"] h1{color:var(--rose)}
+.subtitle{font-size:17px;color:#9d5c79;margin:0 0 25px}
+:root[data-theme="dark"] .subtitle{color:var(--rose)}
+.date{display:flex;justify-content:space-between;align-items:center;color:#9d5c79;font-size:14px;letter-spacing:.3px;margin-bottom:24px}
+:root[data-theme="dark"] .date{color:var(--rose)}
+.flower{font-size:24px}
+.progress-card{background:var(--white);border-radius:24px;padding:20px 18px 18px}
+.progress-head{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700;color:var(--ink)}
+.percent{font-size:27px;color:#b86489;font-weight:650}
+.track{height:12px;border-radius:99px;background:#efd7e2;margin:15px 0 13px;overflow:hidden}
+.fill{height:100%;width:0;background:#c66f94;border-radius:99px;transition:width .2s}
+.count{font-size:14px;color:#9d6681}
+h2{font-size:21px;color:#9d5c79;margin:0 0 17px;font-weight:650}
+:root[data-theme="dark"] h2{color:var(--rose)}
+.task-section{margin-bottom:26px}
+.add-row{display:flex;gap:10px;margin-bottom:12px}
+input,select{font:inherit}
+#taskInput{flex:1;min-width:0;border:1.5px solid #e6d5dc;border-radius:50px;background:transparent;padding:13px 18px;font-size:15px;color:var(--ink);outline:none}
+#taskInput::placeholder{color:#999}
+#addButton{border:0;border-radius:50px;padding:0 19px;background:#f3e9ed;color:#999;font-size:15px}
+#addButton:disabled{opacity:.8}
+#category{width:100%;border:1.5px solid #e6d5dc;border-radius:50px;background:transparent;padding:13px 18px;color:#30252b;font-size:14px;outline:none;margin-bottom:14px}
+.filters{display:flex;gap:8px;margin-bottom:17px}
+.filters button{flex:1;border:0;background:transparent;color:#999;border-radius:50px;padding:11px 8px;font-size:14px}
+.filters button.active{background:#f0ecee;color:#171317}
+.task-list{list-style:none;padding:0;margin:0}
+.task{background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:16px 14px;margin:0 0 12px;display:flex;align-items:center;gap:13px;min-height:79px}
+.task input{width:23px;height:23px;accent-color:#bb6b8c;flex-shrink:0}
+.task-copy{flex:1;min-width:0}
+.task-name{font-size:17px;color:var(--ink);overflow-wrap:anywhere}
+.task-meta{font-size:13px;color:var(--muted);margin-top:7px}
+.task.done .task-name{text-decoration:line-through;color:#b8a1ad}
+.task-actions{display:flex;gap:2px;align-items:center}
+.delete,.edit{border:0;background:transparent;color:#c8799b;font-size:20px;padding:5px;line-height:1}
+.edit{color:var(--rose);font-size:18px}
+.empty{text-align:center;padding:22px;color:var(--muted);font-size:14px}
+.reminder{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+.reminder strong{font-size:18px;font-weight:650;color:var(--ink)}
+.reminder span{font-size:27px}
+.quote{font-size:13px;color:#a8798d;margin-top:8px;line-height:1.5}
+.encourage{margin-top:22px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:17px}
+.encourage h2{margin-bottom:12px}
+.encourage-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#quoteStyle{flex:1;min-width:145px;border:1px solid var(--line);border-radius:30px;background:var(--input);color:var(--ink);padding:11px 13px;font-size:13px}
+#quoteButton{border:0;border-radius:30px;background:#c66f94;color:#fff;padding:11px 14px;font-size:13px}
+#quoteText{background:var(--soft);border-radius:14px;padding:13px 14px;color:var(--rose);font:italic 15px Georgia,serif;line-height:1.45;min-height:48px;margin:12px 0 0}
+.status{text-align:center;font-size:10px;color:#bd9aab;margin-top:18px}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:20px;z-index:10}
+.modal[hidden]{display:none}
+.dialog{width:min(100%,400px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 15px 50px #0003;color:var(--ink)}
+.dialog h2{margin-bottom:12px}
+#editInput{width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--input);color:var(--ink);padding:13px;font-size:15px;margin:5px 0 16px;outline:none}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px}
+.dialog-actions button{border:0;border-radius:30px;padding:10px 16px;font-size:14px}
+#cancelEdit{background:var(--filter);color:var(--ink)}
+#saveEdit{background:#c66f94;color:white}
+button{cursor:pointer;touch-action:manipulation}
+@media(min-width:600px){body{padding-top:28px}.hero{border-radius:30px;margin:0 0 26px}.task-name{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <div class="brand"><span>MY LITTLE PLANNER</span><div class="brand-tools"><button class="tool" id="themeButton" aria-pressed="false">🌙 Dark</button><button class="tool" id="soundButton" aria-pressed="true">🔊 Sound</button><span>♡</span></div></div>
+ <h1>Hello, Sunshine! 🌷</h1>
+ <p class="subtitle">Make today a lovely day.</p>
+ <div class="date"><span id="dateText"></span><span class="flower">✿</span></div>
+ <div class="progress-card">
+  <div class="progress-head"><span>Today's progress</span><span class="percent" id="percent">0%</span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="count" id="count">0 of 0 tasks completed. You're doing great! ♡</div>
+ </div>
+</section>
+<section class="task-section">
+ <h2>♡ My Tasks</h2>
+ <div class="add-row"><input id="taskInput" placeholder="Write a new task..." maxlength="100"><button id="addButton" disabled>+ Add</button></div>
+ <select id="category" aria-label="Task category"><option>Daily</option><option>Study</option><option>Personal</option><option>Other</option></select>
+ <div class="filters"><button class="active" data-filter="all">All</button><button data-filter="todo">To Do</button><button data-filter="done">Done</button></div>
+ <ul class="task-list" id="taskList"></ul>
+ <div class="empty" id="empty" hidden>No tasks here yet ♡</div>
+</section>
+<section class="encourage">
+ <h2>♡ A little encouragement</h2>
+ <div class="encourage-row"><select id="quoteStyle" aria-label="Choose encouragement style"><option value="gentle">Reminder lembut 🌷</option><option value="spicy">Pedas tapi sayang 🌶️</option></select><button id="quoteButton">Kasih semangat ✨</button></div>
+ <p id="quoteText" aria-live="polite">Kamu nggak harus menyelesaikan semuanya sekaligus. Satu langkah kecil juga berarti. ♡</p>
+</section>
+<section class="reminder"><div><strong>A little reminder</strong><div class="quote">Small steps are still progress ♡</div></div><span>🎀</span></section>
+<div class="status" id="status">Your tasks are saved on this device ♡</div>
+</main>
+<div class="modal" id="editModal" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="editTitle"><h2 id="editTitle">Edit task ✎</h2><input id="editInput" maxlength="100"><div class="dialog-actions"><button id="cancelEdit">Cancel</button><button id="saveEdit">Save changes</button></div></div></div>
+<script>
+(()=>{
+const KEY='pink-planner-screenshot-style-v1';
+const $=id=>document.getElementById(id);
+const seed=[{id:'a1',text:'Rapihin tempat tidur',category:'Daily',done:false},{id:'a2',text:'Belajar materi psikologi',category:'Study',done:false},{id:'a3',text:'Cek tanaman melon 🍈',category:'Personal',done:false},{id:'a4',text:'Minum air putih',category:'Daily',done:false}];
+let data={tasks:seed,filter:'all',theme:'light',sound:true};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.tasks))data={...data,...s}}catch(e){}
+data.tasks=data.tasks.map(t=>({...t,category:t.category||'Other'}));let editingId=null;
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));$('status').textContent='Your tasks are saved on this device ♡'}catch(e){$('status').textContent='Could not save in this browser.'}};
+const play=(kind='tap')=>{if(!data.sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC(),osc=ctx.createOscillator(),gain=ctx.createGain(),now=ctx.currentTime;const base=kind==='done'?660:kind==='delete'?280:kind==='add'?520:430;osc.type='sine';osc.frequency.setValueAtTime(base,now);if(kind==='done')osc.frequency.exponentialRampToValueAtTime(880,now+.12);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.045,now+.02);gain.gain.exponentialRampToValueAtTime(.0001,now+.18);osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.19);osc.onended=()=>ctx.close()}catch(e){}};
+const date=new Date();$('dateText').textContent=new Intl.DateTimeFormat('en-US',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(date).toUpperCase().replace(',',' ·');
+function render(){const list=$('taskList');list.replaceChildren();const shown=data.tasks.filter(t=>data.filter==='all'||(data.filter==='todo'&&!t.done)||(data.filter==='done'&&t.done));shown.forEach(t=>{const li=document.createElement('li');li.className='task'+(t.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!t.done;cb.setAttribute('aria-label','Mark task complete');cb.addEventListener('change',()=>{t.done=cb.checked;persist();play(t.done?'done':'tap');render()});const copy=document.createElement('div');copy.className='task-copy';const name=document.createElement('div');name.className='task-name';name.textContent=t.text;const meta=document.createElement('div');meta.className='task-meta';meta.textContent=t.category+' · '+(t.done?'Completed':'Not completed');copy.append(name,meta);const actions=document.createElement('div');actions.className='task-actions';const edit=document.createElement('button');edit.className='edit';edit.textContent='✎';edit.setAttribute('aria-label','Edit task');edit.addEventListener('click',()=>openEdit(t));const del=document.createElement('button');del.className='delete';del.textContent='🗑';del.setAttribute('aria-label','Delete task');del.addEventListener('click',()=>{if(!confirm('Hapus tugas ini?'))return;data.tasks=data.tasks.filter(x=>x.id!==t.id);persist();play('delete');render()});actions.append(edit,del);li.append(cb,copy,actions);list.append(li)});$('empty').hidden=shown.length!==0;const total=data.tasks.length,done=data.tasks.filter(t=>t.done).length,p=total?Math.round(done/total*100):0;$('percent').textContent=p+'%';$('fill').style.width=p+'%';$('count').textContent=`${done} of ${total} tasks completed. You're doing great! ♡`;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===data.filter));}
+function add(){const text=$('taskInput').value.trim();if(!text)return;data.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),text,category:$('category').value,done:false});$('taskInput').value='';$('addButton').disabled=true;persist();play('add');render()}
+function openEdit(t){editingId=t.id;$('editInput').value=t.text;$('editModal').hidden=false;$('editInput').focus()}
+$('saveEdit').addEventListener('click',()=>{const value=$('editInput').value.trim();if(!value)return;const t=data.tasks.find(x=>x.id===editingId);if(t){t.text=value;persist();play('tap');render()}$('editModal').hidden=true});$('cancelEdit').addEventListener('click',()=>$('editModal').hidden=true);$('editModal').addEventListener('click',e=>{if(e.target===$('editModal'))$('editModal').hidden=true});$('editInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('saveEdit').click();if(e.key==='Escape')$('editModal').hidden=true});
+$('taskInput').addEventListener('input',()=>$('addButton').disabled=!$('taskInput').value.trim());$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')add()});$('addButton').addEventListener('click',add);document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{data.filter=b.dataset.filter;persist();render()}));
+function syncTheme(){document.documentElement.dataset.theme=data.theme;$('themeButton').textContent=data.theme==='dark'?'☀️ Light':'🌙 Dark';$('themeButton').setAttribute('aria-pressed',String(data.theme==='dark'));document.querySelector('meta[name="theme-color"]').content=data.theme==='dark'?'#382633':'#f7e5ed'}
+$('themeButton').addEventListener('click',()=>{data.theme=data.theme==='dark'?'light':'dark';persist();syncTheme();play('tap')});
+function syncSound(){$('soundButton').textContent=data.sound?'🔊 Sound':'🔇 Muted';$('soundButton').setAttribute('aria-pressed',String(data.sound))}
+$('soundButton').addEventListener('click',()=>{data.sound=!data.sound;persist();syncSound();if(data.sound)play('tap')});
+const quotes={gentle:['Kamu nggak harus menyelesaikan semuanya sekaligus. Satu langkah kecil juga berarti. ♡','Istirahat bukan berarti menyerah. Kamu boleh berjalan pelan. 🌷','Progress kecil tetap progress. Hargai usaha hari ini.','Nggak apa-apa kalau hari ini belum sempurna. Coba lagi saat siap. ♡','Fokus pada satu hal yang bisa kamu lakukan sekarang.'],spicy:['Katanya punya target? Yuk, berhenti menunggu mood dan mulai 5 menit dulu. 🌶️','Scroll boleh, tapi tugasmu jangan sampai jadi fosil. Ayo mulai!','Kamu nggak perlu motivasi 100%. Buka tugasnya dulu, drama belakangan.','Rencana nggak akan selesai kalau cuma dipandangi. Pilih satu, kerjakan.','Jangan tunggu hidup rapi dulu baru mulai. Bereskan satu hal sekarang.']};let lastQuote=-1;
+$('quoteButton').addEventListener('click',()=>{const arr=quotes[$('quoteStyle').value];let i=Math.floor(Math.random()*arr.length);if(arr.length>1&&i===lastQuote)i=(i+1)%arr.length;lastQuote=i;$('quoteText').textContent=arr[i];play('tap')});
+syncTheme();syncSound();render();
+if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>$('status').textContent='Offline setup needs a secure HTTPS address.'));
+})();
+</script>
+</body></html>
