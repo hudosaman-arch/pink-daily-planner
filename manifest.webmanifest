@@ -1,0 +1,10 @@
+{
+  "name":"Pink Daily Planner",
+  "short_name":"Pink Planner",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#fff7fa",
+  "theme_color":"#f3dce7",
+  "description":"Your soft pink daily checklist, available offline."
+}

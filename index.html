@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7e5ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pink Planner">
+<meta name="description" content="Pink Daily Planner — your soft pink offline checklist.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Pink Daily Planner</title>
+<style>
+:root{--bg:#fff7fa;--hero:#f3dce7;--ink:#75485f;--rose:#a65d7c;--muted:#b77f99;--line:#f1d9e3;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#171317;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:calc(16px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:620px;margin:0 auto}
+.hero{background:var(--hero);border-radius:0 0 32px 32px;padding:22px 20px 20px;margin:-16px -0px 26px}
+.brand{color:var(--rose);font-size:12px;font-weight:700;letter-spacing:1.6px;display:flex;justify-content:space-between}
+h1{font-size:30px;line-height:1.15;color:#9d5c79;margin:23px 0 5px;font-weight:650}
+.subtitle{font-size:17px;color:#9d5c79;margin:0 0 25px}
+.date{display:flex;justify-content:space-between;align-items:center;color:#9d5c79;font-size:14px;letter-spacing:.3px;margin-bottom:24px}
+.flower{font-size:24px}
+.progress-card{background:#fffafc;border-radius:24px;padding:20px 18px 18px}
+.progress-head{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700}
+.percent{font-size:27px;color:#b86489;font-weight:650}
+.track{height:12px;border-radius:99px;background:#efd7e2;margin:15px 0 13px;overflow:hidden}
+.fill{height:100%;width:0;background:#c66f94;border-radius:99px;transition:width .2s}
+.count{font-size:14px;color:#9d6681}
+h2{font-size:21px;color:#9d5c79;margin:0 0 17px;font-weight:650}
+.task-section{margin-bottom:26px}
+.add-row{display:flex;gap:10px;margin-bottom:12px}
+input,select{font:inherit}
+#taskInput{flex:1;min-width:0;border:1.5px solid #e6d5dc;border-radius:50px;background:transparent;padding:13px 18px;font-size:15px;color:var(--ink);outline:none}
+#taskInput::placeholder{color:#999}
+#addButton{border:0;border-radius:50px;padding:0 19px;background:#f3e9ed;color:#999;font-size:15px}
+#addButton:disabled{opacity:.8}
+#category{width:100%;border:1.5px solid #e6d5dc;border-radius:50px;background:transparent;padding:13px 18px;color:#30252b;font-size:14px;outline:none;margin-bottom:14px}
+.filters{display:flex;gap:8px;margin-bottom:17px}
+.filters button{flex:1;border:0;background:transparent;color:#999;border-radius:50px;padding:11px 8px;font-size:14px}
+.filters button.active{background:#f0ecee;color:#171317}
+.task-list{list-style:none;padding:0;margin:0}
+.task{background:#fff;border:1.5px solid #f0dce5;border-radius:19px;padding:16px 14px;margin:0 0 12px;display:flex;align-items:center;gap:13px;min-height:79px}
+.task input{width:23px;height:23px;accent-color:#bb6b8c;flex-shrink:0}
+.task-copy{flex:1;min-width:0}
+.task-name{font-size:17px;color:#75485f;overflow-wrap:anywhere}
+.task-meta{font-size:13px;color:#b77f99;margin-top:7px}
+.task.done .task-name{text-decoration:line-through;color:#b8a1ad}
+.delete{border:0;background:transparent;color:#c8799b;font-size:22px;padding:4px 5px;line-height:1}
+.empty{text-align:center;padding:22px;color:#b77f99;font-size:14px}
+.reminder{border-top:1px solid #ead4df;padding-top:24px;display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+.reminder strong{font-size:18px;font-weight:650}
+.reminder span{font-size:27px}
+.quote{font-size:13px;color:#a8798d;margin-top:8px}
+.status{text-align:center;font-size:10px;color:#bd9aab;margin-top:18px}
+button{cursor:pointer;touch-action:manipulation}
+@media(min-width:600px){body{padding-top:28px}.hero{border-radius:30px;margin:0 0 26px}.task-name{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <div class="brand"><span>MY LITTLE PLANNER</span><span>♡</span></div>
+ <h1>Hello, Sunshine! 🌷</h1>
+ <p class="subtitle">Make today a lovely day.</p>
+ <div class="date"><span id="dateText"></span><span class="flower">✿</span></div>
+ <div class="progress-card">
+  <div class="progress-head"><span>Today's progress</span><span class="percent" id="percent">0%</span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="count" id="count">0 of 0 tasks completed. You're doing great! ♡</div>
+ </div>
+</section>
+<section class="task-section">
+ <h2>♡ My Tasks</h2>
+ <div class="add-row"><input id="taskInput" placeholder="Write a new task..." maxlength="100"><button id="addButton" disabled>+ Add</button></div>
+ <select id="category" aria-label="Task category">
+  <option>Daily</option><option>Study</option><option>Personal</option><option>Other</option>
+ </select>
+ <div class="filters"><button class="active" data-filter="all">All</button><button data-filter="todo">To Do</button><button data-filter="done">Done</button></div>
+ <ul class="task-list" id="taskList"></ul>
+ <div class="empty" id="empty" hidden>No tasks here yet ♡</div>
+</section>
+<section class="reminder">
+ <div><strong>A little reminder</strong><div class="quote">Small steps are still progress ♡</div></div>
+ <span>🎀</span>
+</section>
+<div class="status" id="status">Your tasks are saved on this device ♡</div>
+</main>
+<script>
+(()=>{
+const KEY='pink-planner-screenshot-style-v1';
+const $=id=>document.getElementById(id);
+const seed=[
+{id:'a1',text:'Rapihin tempat tidur',category:'Daily',done:false},
+{id:'a2',text:'Belajar materi psikologi',category:'Study',done:false},
+{id:'a3',text:'Cek tanaman melon 🍈',category:'Personal',done:false},
+{id:'a4',text:'Minum air putih',category:'Daily',done:false}
+];
+let data={tasks:seed,filter:'all'};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.tasks))data={...data,...s}}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));$('status').textContent='Your tasks are saved on this device ♡'}catch(e){$('status').textContent='Could not save in this browser.'}};
+const date=new Date();
+$('dateText').textContent=new Intl.DateTimeFormat('en-US',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(date).toUpperCase().replace(',',' ·');
+function render(){
+ const list=$('taskList');list.replaceChildren();
+ const shown=data.tasks.filter(t=>data.filter==='all'||(data.filter==='todo'&&!t.done)||(data.filter==='done'&&t.done));
+ shown.forEach(t=>{
+  const li=document.createElement('li');li.className='task'+(t.done?' done':'');
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!t.done;cb.setAttribute('aria-label','Mark task complete');cb.addEventListener('change',()=>{t.done=cb.checked;persist();render()});
+  const copy=document.createElement('div');copy.className='task-copy';
+  const name=document.createElement('div');name.className='task-name';name.textContent=t.text;
+  const meta=document.createElement('div');meta.className='task-meta';meta.textContent=t.category+' · '+(t.done?'Completed':'Not completed');
+  copy.append(name,meta);
+  const del=document.createElement('button');del.className='delete';del.textContent='♧';del.setAttribute('aria-label','Delete task');del.addEventListener('click',()=>{data.tasks=data.tasks.filter(x=>x.id!==t.id);persist();render()});
+  li.append(cb,copy,del);list.append(li);
+ });
+ $('empty').hidden=shown.length!==0;
+ const total=data.tasks.length,done=data.tasks.filter(t=>t.done).length,p=total?Math.round(done/total*100):0;
+ $('percent').textContent=p+'%';$('fill').style.width=p+'%';$('count').textContent=`${done} of ${total} tasks completed. You're doing great! ♡`;
+ document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===data.filter));
+}
+function add(){const text=$('taskInput').value.trim();if(!text)return;data.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),text,category:$('category').value,done:false});$('taskInput').value='';$('addButton').disabled=true;persist();render()}
+$('taskInput').addEventListener('input',()=>{$('addButton').disabled=!$('taskInput').value.trim()});
+$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')add()});
+$('addButton').addEventListener('click',add);
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{data.filter=b.dataset.filter;persist();render()}));
+render();
+if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{$('status').textContent='Offline setup needs a secure HTTPS address.'}));
+})();
+</script>
+</body></html>
